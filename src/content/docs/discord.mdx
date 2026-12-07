@@ -1,0 +1,150 @@
+---
+title: Adding it to Discord
+description: Put the MQT link in the embed of your restock ping, with webhook, discord.py and discord.js examples and a link builder.
+---
+
+import LinkBuilder from '../../components/LinkBuilder.astro';
+
+## As a field of the embed
+
+Add one field to the embed of your restock ping. The link goes in the value, as a masked link:
+
+| Field name | Field value |
+| --- | --- |
+| `Size Selector MQT` (ping with sizes) | `[**INSTOCK**](<MQT link>)` |
+| `Launch MQT` (ping without sizes) | `[**START**](<MQT link>)` |
+
+These are the names LoscoBot's own pings use. Any name and link text work: `[Launch MQT](<MQT link>)` is fine too. Put the field right after the size field, not inline, so it stands on its own line.
+
+:::caution[Field limit]
+A field value holds 1024 characters on Discord. Keep the link at 1000 characters or less (see [Length](/link-format/#length)).
+:::
+
+## Link builder
+
+Fill in the fields: the encoded link and the field value appear below. Nothing leaves this page. The **Example** buttons fill in real products taken on 2026-12-07 (the Amazon one has a placeholder ASIN).
+
+<LinkBuilder />
+
+## Webhook JSON
+
+The body of a POST to your Discord webhook (the webhook address is yours, it is not part of the body):
+
+```json
+{
+  "embeds": [
+    {
+      "title": "Restock",
+      "color": 3909724,
+      "fields": [
+        { "name": "Product", "value": "The North Face Base Camp THERMOBALL Mule - Dark Chestnut", "inline": false },
+        { "name": "Store", "value": "SHOPIFY · kith.com", "inline": true },
+        { "name": "Size", "value": "8, 8.5, 9, 9.5, 10", "inline": true },
+        {
+          "name": "Size Selector MQT",
+          "value": "[**INSTOCK**](https://www.loscobot.eu/dashboard/MQT?site=SHOPIFY&url=https%3A%2F%2Fkith.com%2Fproducts%2Fnf0a8dbutgq&sizes=8;8.5;9;9.5;10&price=130.00)",
+          "inline": false
+        },
+        { "name": "Price", "value": "130.00", "inline": true }
+      ]
+    }
+  ]
+}
+```
+
+## discord.py
+
+```python
+from urllib.parse import quote
+
+import discord
+
+MQT_BASE = "https://www.loscobot.eu/dashboard/MQT?"
+MQT_MAX = 1000
+
+
+def mqt_link(site, url, sizes=(), price="", country="", offer=""):
+    """The MQT link: every value percent-encoded, the sizes joined by ';'."""
+    q = lambda v: quote(str(v), safe="")
+    parts = ["site=" + q(site)]
+    if country:
+        parts.append("country=" + q(country))
+    if offer:
+        parts.append("offer=" + q(offer))
+    parts.append("url=" + q(url))
+    sizes = [str(s).replace(",", ".").replace(";", " ").strip() for s in sizes]
+    sizes = [s for s in sizes if s]
+    if sizes:
+        parts.append("sizes=" + ";".join(q(s) for s in sizes))
+    if price:
+        parts.append("price=" + q(price))
+    return MQT_BASE + "&".join(parts)
+
+
+def add_mqt_field(embed, site, url, sizes=(), price=""):
+    sizes = list(sizes)
+    while True:
+        link = mqt_link(site, url, sizes, price)
+        value = ("[**INSTOCK**](%s)" if sizes else "[**START**](%s)") % link
+        if len(value) <= MQT_MAX:
+            break
+        if price:
+            price = ""          # too long: price first,
+        elif len(sizes) > 1:
+            sizes.pop()         # then the last sizes
+        else:
+            return              # still too long: no field
+    embed.add_field(name="Size Selector MQT" if sizes else "Launch MQT", value=value, inline=False)
+
+
+embed = discord.Embed(title="Restock", color=0x3BA55C)
+embed.add_field(name="Store", value="SHOPIFY · kith.com")
+embed.add_field(name="Size", value="8, 8.5, 9, 9.5, 10")
+add_mqt_field(embed, "SHOPIFY", "https://kith.com/products/nf0a8dbutgq", ["8", "8.5", "9", "9.5", "10"], "130.00")
+# await channel.send(embed=embed)
+```
+
+## discord.js
+
+```js
+const { EmbedBuilder } = require('discord.js');
+
+const MQT_BASE = 'https://www.loscobot.eu/dashboard/MQT?';
+const MQT_MAX = 1000;
+
+// The MQT link: every value percent-encoded, the sizes joined by ';'.
+function mqtLink({ site, url, sizes = [], price = '', country = '', offer = '' }) {
+  const q = encodeURIComponent;
+  const parts = ['site=' + q(site)];
+  if (country) parts.push('country=' + q(country));
+  if (offer) parts.push('offer=' + q(offer));
+  parts.push('url=' + q(url));
+  const s = sizes.map((x) => String(x).replace(/,/g, '.').replace(/;/g, ' ').trim()).filter(Boolean);
+  if (s.length) parts.push('sizes=' + s.map(q).join(';'));
+  if (price) parts.push('price=' + q(price));
+  return MQT_BASE + parts.join('&');
+}
+
+function addMqtField(embed, p) {
+  p = { ...p, sizes: [...(p.sizes || [])] };
+  for (;;) {
+    const link = mqtLink(p);
+    const value = (p.sizes.length ? '[**INSTOCK**](' : '[**START**](') + link + ')';
+    if (value.length <= MQT_MAX) {
+      return embed.addFields({ name: p.sizes.length ? 'Size Selector MQT' : 'Launch MQT', value, inline: false });
+    }
+    if (p.price) p.price = '';                 // too long: price first,
+    else if (p.sizes.length > 1) p.sizes.pop(); // then the last sizes
+    else return embed;                          // still too long: no field
+  }
+}
+
+const embed = new EmbedBuilder()
+  .setTitle('Restock')
+  .setColor(0x3ba55c)
+  .addFields({ name: 'Store', value: 'SHOPIFY · kith.com', inline: true }, { name: 'Size', value: '8, 8.5, 9, 9.5, 10', inline: true });
+addMqtField(embed, { site: 'SHOPIFY', url: 'https://kith.com/products/nf0a8dbutgq', sizes: ['8', '8.5', '9', '9.5', '10'], price: '130.00' });
+// await channel.send({ embeds: [embed] });
+```
+
+For Amazon, pass `site: 'AMAZON'`, `country` and `offer` (when you have it), the ASIN as `url` and no sizes.
