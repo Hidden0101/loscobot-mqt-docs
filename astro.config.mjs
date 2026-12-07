@@ -6,7 +6,7 @@ export default defineConfig({
   site: 'https://mqt.loscobot.eu',
   trailingSlash: 'always',
   // pages of the first version
-  redirects: { '/link-format/': '/', '/sites/': '/#sites' },
+  redirects: { '/link-format/': '/' },
   integrations: [
     starlight({
       title: 'LoscoBot MQT',
@@ -19,7 +19,7 @@ export default defineConfig({
           label: 'MQT links',
           items: [
             { label: 'Link format', link: '/' },
-            { label: 'Sites', link: '/#sites' },
+            { label: 'Sites', link: '/sites/' },
           ],
         },
       ],

@@ -6,8 +6,8 @@ Built with Astro + Starlight into plain static files. No server code, no login, 
 
 ## Editing
 
-- The page: `src/content/docs/index.md` (Markdown).
-- Sidebar and redirects of old addresses: `astro.config.mjs`.
+- The pages: `src/content/docs/index.md` (Link format) and `src/content/docs/sites.md` (Sites).
+- Sidebar and the redirect of an old address: `astro.config.mjs`.
 
 Documented parameters: `site`, `url`, `sizes`, and for Amazon `country`, `offer`.
 
@@ -29,4 +29,4 @@ npm run build    (writes dist/)
 
 ## Example products
 
-The example links use real products taken on 2026-12-07 (Kith, BSTN, ASOS, FNAC, MediaMarkt, Amazon IT). Products go away: when one does, replace it in `src/content/docs/index.md`.
+The example links use real products taken on 2026-12-07 (Kith, BSTN, ASOS, FNAC, MediaMarkt, Amazon IT). Products go away: when one does, replace it in `src/content/docs/sites.md`.
