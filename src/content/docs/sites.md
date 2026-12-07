@@ -48,6 +48,7 @@ Taken on **2026-12-07** from public product pages. Products go away: use them to
 | ASOS | `https://www.loscobot.eu/dashboard/MQT?site=ASOS&url=207690384&sizes=UK%205;UK%205.5;UK%206;UK%207&price=%C2%A3145.00` |
 | FNAC | `https://www.loscobot.eu/dashboard/MQT?site=FNAC&url=https%3A%2F%2Fwww.fnac.com%2FCarte-a-collectionner-Pokemon-ME03-Coffret-Dresseur-d-elite%2Fa22385249%2Fw-4` |
 | MediaMarkt | `https://www.loscobot.eu/dashboard/MQT?site=MEDIAMARKT&url=https%3A%2F%2Fwww.mediamarkt.de%2Fde%2Fproduct%2F_sony-playstationr5-pro-2-tb-konsole-3018022.html` |
+| Amazon (IT) | `https://www.loscobot.eu/dashboard/MQT?site=AMAZON&country=IT&url=B0FN7ZG39D` |
 
 The ASOS code `207690384` is the number at the end of the product page address (`.../prd/207690384`).
 
@@ -67,13 +68,11 @@ The ASOS code `207690384` is the number at the end of the product page address (
 | `offer` | The Offer ID of the restock, when you have it. |
 | `sizes`, `qty` | Not used for Amazon. |
 
-```
-https://www.loscobot.eu/dashboard/MQT?site=AMAZON&country=IT&url=B0XXXXXXXX
-```
+Example (taken on 2026-12-07):
 
-:::caution[Placeholder]
-`B0XXXXXXXX` is a placeholder, not a real ASIN: put the ASIN of your restock there.
-:::
+```
+https://www.loscobot.eu/dashboard/MQT?site=AMAZON&country=IT&url=B0FN7ZG39D
+```
 
 - With `offer`: **Start** sends that offer straight to the member's Amazon tasks waiting in WAIT mode.
 - Without `offer`: the screen shows **Max price** (**AMAZON** / **USED** and a number) and **Start** searches the offer with it.
