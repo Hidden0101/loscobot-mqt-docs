@@ -5,6 +5,8 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://mqt.loscobot.eu',
   trailingSlash: 'always',
+  // pages of the first version
+  redirects: { '/link-format/': '/', '/sites/': '/#sites' },
   integrations: [
     starlight({
       title: 'LoscoBot MQT',
@@ -16,12 +18,8 @@ export default defineConfig({
         {
           label: 'MQT links',
           items: [
-            { label: 'Overview', link: '/' },
-            { label: 'Link format', link: '/link-format/' },
-            { label: 'Sites', link: '/sites/' },
-            { label: 'Adding it to Discord', link: '/discord/' },
-            { label: 'What the member sees', link: '/member/' },
-            { label: 'Troubleshooting', link: '/troubleshooting/' },
+            { label: 'Link format', link: '/' },
+            { label: 'Sites', link: '/#sites' },
           ],
         },
       ],

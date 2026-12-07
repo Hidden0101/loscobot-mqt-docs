@@ -1,16 +1,15 @@
 # LoscoBot MQT docs
 
-The site at https://mqt.loscobot.eu: instructions for people who put LoscoBot MQT links in the restock pings of their Discord monitors.
+The site at https://mqt.loscobot.eu: the format of the MQT link for Discord monitor pings, and the `site=` / `url=` value of each site.
 
 Built with Astro + Starlight into plain static files. No server code, no login, no data kept.
 
-## Editing a page
+## Editing
 
-- Pages: `src/content/docs/` (Markdown / MDX), one file per page.
-- Link builder: `src/components/LinkBuilder.astro`.
-- Drawn Discord ping: `src/components/DiscordPing.astro`.
-- Sidebar: `astro.config.mjs`.
-- Screenshots of the MQT screen: `public/images/app/`.
+- The page: `src/content/docs/index.md` (Markdown).
+- Sidebar and redirects of old addresses: `astro.config.mjs`.
+
+Documented parameters: `site`, `url`, `sizes`, and for Amazon `country`, `offer`.
 
 Edit a file on GitHub (pencil icon) or locally, then commit to `main`.
 
@@ -30,4 +29,4 @@ npm run build    (writes dist/)
 
 ## Example products
 
-The example links use real product pages taken on 2026-12-07 (Kith, BSTN, ASOS, FNAC, MediaMarkt, Amazon IT ASIN `B0FN7ZG39D`). Products go away: when one does, replace it in `src/content/docs/sites.md`, `src/components/LinkBuilder.astro` (`EX`), `src/components/DiscordPing.astro` and the code examples in `src/content/docs/discord.mdx`.
+The example links use real products taken on 2026-12-07 (Kith, BSTN, ASOS, FNAC, MediaMarkt, Amazon IT). Products go away: when one does, replace it in `src/content/docs/index.md`.
