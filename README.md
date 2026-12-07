@@ -30,4 +30,4 @@ npm run build    (writes dist/)
 
 ## Example products
 
-The example links use real product pages (Kith, BSTN, ASOS, FNAC, MediaMarkt). Products go away: when one does, replace it in `src/content/docs/sites.md`, `src/components/LinkBuilder.astro` (`EX`), `src/components/DiscordPing.astro` and the code examples in `src/content/docs/discord.mdx`. The Amazon example has a placeholder ASIN (`B0XXXXXXXX`).
+The example links use real product pages taken on 2026-12-07 (Kith, BSTN, ASOS, FNAC, MediaMarkt, Amazon IT ASIN `B0FN7ZG39D`). Products go away: when one does, replace it in `src/content/docs/sites.md`, `src/components/LinkBuilder.astro` (`EX`), `src/components/DiscordPing.astro` and the code examples in `src/content/docs/discord.mdx`.
