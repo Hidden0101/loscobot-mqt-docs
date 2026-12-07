@@ -9,8 +9,6 @@
   --sl-color-accent: #0a6fd1;
   --sl-color-accent-high: #063f78;
 }
-.sl-markdown-content img.shot-phone { max-width: 390px; width: 100%; border-radius: 12px; border: 1px solid var(--sl-color-gray-5); }
-.sl-markdown-content img.shot-pc { width: 100%; border-radius: 8px; border: 1px solid var(--sl-color-gray-5); }
 .sl-markdown-content code { overflow-wrap: anywhere; }
 /* tables: a code name in the first column never breaks (the column is as wide as its longest name); the code of the
    other columns (long encoded values) may break anywhere, so that no table scrolls sideways on a phone */
