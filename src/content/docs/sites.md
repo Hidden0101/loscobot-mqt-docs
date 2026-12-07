@@ -9,7 +9,7 @@ description: The value of site= and url= for each site, with real example links.
 | `ASOS` | Product code<br/>`https://www.loscobot.eu/dashboard/MQT?site=ASOS&url=207690384&sizes=UK%205;UK%205.5;UK%206;UK%207` |
 | `BSTN` | Product link<br/>`https://www.loscobot.eu/dashboard/MQT?site=BSTN&url=https%3A%2F%2Fwww.bstn.com%2Feu_en%2Fp%2Fjordan-air-jordan-10-retro-black-and-dark-concord-hj6779-002-0360914&sizes=42;42.5;43;44` |
 | `CASIO` | Product code |
-| `CULTURA` | Product link |
+| `CULTURA` | Product code |
 | `FELTRINELLI` | Product code |
 | `FNAC` | Product id (the number after `/a` in the link)<br/>`https://www.loscobot.eu/dashboard/MQT?site=FNAC&url=22385249` |
 | `GAMELIFE` | Product link |
@@ -19,7 +19,7 @@ description: The value of site= and url= for each site, with real example links.
 | `MINISO` | Product link |
 | `PAGRO` | Product link |
 | `PANINI` | Product link |
-| `PS-DIRECT` | Product code |
+| `PS-DIRECT` | Product link |
 | `SHOPIFY` | Product link (`https://<store>/products/<handle>`)<br/>`https://www.loscobot.eu/dashboard/MQT?site=SHOPIFY&url=https%3A%2F%2Fkith.com%2Fproducts%2Fnf0a8dbutgq&sizes=8;8.5;9;9.5;10` |
 | `SMYTHSTOYS` | Product code |
 | `SNIPES` | Product code (PID) |
