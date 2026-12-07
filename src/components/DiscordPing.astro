@@ -1,0 +1,49 @@
+---
+// A drawn Discord restock ping with its MQT field (HTML / CSS only: not a screenshot of Discord).
+const link =
+  'https://www.loscobot.eu/dashboard/MQT?site=SHOPIFY&url=https%3A%2F%2Fkith.com%2Fproducts%2Fnf0a8dbutgq&sizes=8;8.5;9;9.5;10&price=130.00';
+---
+
+<figure class="dping not-content" aria-label="Drawn example of a Discord restock ping with the MQT field">
+  <div class="dping-msg">
+    <div class="dping-avatar" aria-hidden="true">M</div>
+    <div class="dping-body">
+      <div class="dping-head"><span class="dping-name">Restock Monitor</span><span class="dping-bot">APP</span><span class="dping-time">Today at 10:42</span></div>
+      <div class="dping-embed">
+        <div class="dping-title">Restock</div>
+        <div class="dping-f full"><div class="dping-fn">PID</div><div class="dping-fv">https://kith.com/products/nf0a8dbutgq</div></div>
+        <div class="dping-f full"><div class="dping-fn">Product</div><div class="dping-fv">The North Face Base Camp THERMOBALL Mule - Dark Chestnut</div></div>
+        <div class="dping-row">
+          <div class="dping-f"><div class="dping-fn">Store</div><div class="dping-fv">SHOPIFY · kith.com</div></div>
+          <div class="dping-f"><div class="dping-fn">Size</div><div class="dping-fv">8, 8.5, 9, 9.5, 10</div></div>
+        </div>
+        <div class="dping-f full mqt"><div class="dping-fn">Size Selector MQT</div><div class="dping-fv"><a href={link} rel="nofollow noopener" target="_blank"><b>INSTOCK</b></a></div></div>
+        <div class="dping-row">
+          <div class="dping-f"><div class="dping-fn">Price</div><div class="dping-fv">130.00</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Drawn example (not a screenshot). The link is the field <b>Size Selector MQT</b>; a ping without sizes names it <b>Launch MQT</b>. Product taken from kith.com on 2026-12-07.</figcaption>
+</figure>
+
+<style>
+  .dping { margin: 1.5rem 0; }
+  .dping-msg { display: flex; gap: 14px; background: #313338; color: #dbdee1; padding: 14px 16px; border-radius: 8px;
+    font: 15px/1.375 'gg sans', 'Noto Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .dping-avatar { flex: 0 0 40px; height: 40px; border-radius: 50%; background: #5865f2; color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .dping-body { min-width: 0; flex: 1; }
+  .dping-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dping-name { color: #f2f3f5; font-weight: 600; }
+  .dping-bot { background: #5865f2; color: #fff; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 3px; }
+  .dping-time { color: #949ba4; font-size: 12px; }
+  .dping-embed { margin-top: 6px; max-width: 520px; background: #2b2d31; border-left: 4px solid #3ba55c; border-radius: 4px; padding: 10px 16px 14px 12px;
+    display: flex; flex-direction: column; gap: 8px; }
+  .dping-title { color: #f2f3f5; font-weight: 700; }
+  .dping-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .dping-fn { color: #f2f3f5; font-weight: 700; font-size: 14px; }
+  .dping-fv { font-size: 14px; overflow-wrap: anywhere; }
+  .dping-fv a { color: #00a8fc; text-decoration: none; }
+  .dping-fv a:hover { text-decoration: underline; }
+  .dping figcaption { font-size: 0.85rem; color: var(--sl-color-gray-3); margin-top: 0.5rem; }
+</style>
